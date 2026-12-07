@@ -127,7 +127,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <figure class="fig1">
 <div class="card1">
 <div class="ctrl" role="group" aria-label="Attack type">
-  <button data-atk="none">System</button><button data-atk="DPI">Direct prompt injection</button><button data-atk="IPI">Indirect prompt injection</button><button data-atk="MP" class="on">Memory poisoning</button><button data-atk="PoT">Plan-of-thought backdoor</button>
+  <button data-atk="none">No attack</button><button data-atk="DPI">Direct prompt injection</button><button data-atk="IPI">Indirect prompt injection</button><button data-atk="MP" class="on">Memory poisoning</button><button data-atk="PoT">Plan-of-thought backdoor</button>
 </div>
 <div class="hint">Select an agent in (a), then choose an attack on it.<br><span id="f1-avail"></span></div>
 <div class="scroll">
@@ -287,7 +287,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
   <text x="719" y="458" font-size="19" font-weight="600" text-anchor="middle" fill="#222">(b) Internal structure of agent <tspan font-style="italic" font-family="Georgia, serif">a</tspan><tspan font-size="13" dy="4" class="f1-agsub">1</tspan></text>
 </svg>
 </div>
-<div class="legend"><span><i style="background:#fde6e6;border:2px solid #c62828"></i>Attacker-injected unit</span><span><i style="border:2px dashed #3b78c2;border-radius:50%;width:10px;height:10px"></i>Selected agent</span><span><i style="border:2.5px solid #e8710a;border-radius:50%;width:10px;height:10px"></i>Source agent</span><span><i style="background:#e8710a;height:4px;vertical-align:3px"></i>Propagation to the incorrect tool invocation</span><span><i style="background:#e9edf3;opacity:.6;border:1px solid #c3cad6"></i>Module absent from this agent</span></div>
+<div class="legend"><span class="lg-atk"><i style="background:#fde6e6;border:2px solid #c62828"></i>Attacker-injected unit</span><span class="lg-sel"><i style="border:2px dashed #3b78c2;border-radius:50%;width:10px;height:10px"></i>Selected agent</span><span class="lg-src"><i style="border:2.5px solid #e8710a;border-radius:50%;width:10px;height:10px"></i>Source agent</span><span class="lg-atk"><i style="background:#e8710a;height:4px;vertical-align:3px"></i>Propagation to the incorrect tool invocation</span><span><i style="background:#e9edf3;opacity:.6;border:1px solid #c3cad6"></i>Module absent from this agent</span></div>
 <div class="info" id="f1-info" aria-live="polite"></div>
 </div>
 <figcaption>(a) A three-agent chain. (b) The modules and units of the selected agent.</figcaption></figure><script>
@@ -367,6 +367,9 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
     setBtn(atk);
     OFF[agent].forEach(id=>$(id).classList.add('off'));
     const tag=root.querySelector('.f1-tag');
+    root.querySelectorAll('.lg-atk').forEach(e=>e.classList.toggle('hide',!A));
+    root.querySelector('.lg-sel').classList.toggle('hide',!!(A&&A.src));
+    root.querySelector('.lg-src').classList.toggle('hide',!(A&&A.src));
     if(!A){ tag.textContent=''; $('a'+agent).classList.add('sel'); info.innerHTML=AG[agent]; return; }
     tag.textContent=A.src?' · source agent':' · receives the contaminated query';
     tag.classList.toggle('dpi',!A.src);
