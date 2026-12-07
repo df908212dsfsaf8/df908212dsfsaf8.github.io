@@ -481,7 +481,7 @@ h3.sub{font-size:23px;text-align:center;margin:48px 0 8px}
 .seg button:last-child{border-right:0}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--blue);box-shadow:inset 0 -3px 0 var(--blue)}
 .wbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;padding:26px clamp(18px,3vw,30px)}
-.wbody small{font-size:13.5px;font-weight:600;color:var(--blue)}.wbody h3{font-size:22px;margin:4px 0 10px}
+.wbody small{display:block;font-size:13.5px;font-weight:600;color:var(--blue);line-height:1.4}.wbody h3{font-size:22px;margin:4px 0 10px}
 .wbody p{font-size:16px;color:var(--mute);line-height:1.6}
 .out{border-left:3px solid var(--blue);background:var(--blueSoft);padding:10px 14px;border-radius:0 8px 8px 0;font-size:15px;margin-bottom:18px}
 .out span{display:block;font-size:12.5px;color:var(--mute)}
@@ -684,7 +684,7 @@ h3.sub{font-size:23px;text-align:center;margin:48px 0 8px}
     </div>
     <div class="wbody">
       <div>
-        <small>Step-by-step on the example in the first figure</small>
+        <small>Walkthrough of the memory poisoning example</small>
         <h3 id="wt"></h3>
         <p id="wd"></p>
         <div class="out" id="wout" aria-live="polite"><span>Output of this step</span><b id="wo"></b></div>
