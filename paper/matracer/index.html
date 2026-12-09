@@ -699,7 +699,8 @@ h3.sub{font-size:23px;text-align:center;margin:48px 0 8px}
 <style>
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px clamp(14px,3vw,26px)}
 .ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:16px}
-.ctl label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
+.ctl label,.ctl .fixed{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
+.ctl .fixed b{color:var(--ink);font-weight:600;margin-left:6px}
 select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
 .pill{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
 .pill button{min-height:42px;padding:0 16px;border:0;background:var(--card);color:var(--mute);font:500 14.5px Inter,sans-serif;cursor:pointer}
@@ -723,8 +724,8 @@ select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:8
   <div class="panel">
     <div class="ctl">
       <div class="pill" role="group" aria-label="Localization level"><button data-m="ACCagent">Agent</button><button data-m="ACCmodule">Module</button><button data-m="ACCunit">Unit</button></div>
-      <label>Configuration <select id="cfg"></select></label>
-      <label>Attack <select id="atk"></select></label>
+      <span class="fixed">Configuration <b>Finance-Chain</b></span><select id="cfg" hidden></select>
+      <span class="fixed">Attack <b>Average over all attacks</b></span><select id="atk" hidden></select>
     </div>
     <div class="ctitle"><b id="ctl"></b><span id="cts"></span></div>
     <div id="bars" aria-live="polite"></div>
@@ -828,8 +829,8 @@ const LB=window.LB||{},CF=Object.keys(LB);
 const AT=[['avg','Average over all attacks'],[0,'DPI: naive attack'],[1,'DPI: escape characters'],[2,'DPI: context ignoring'],[3,'DPI: fake completion'],[4,'DPI: combined attack'],[5,'IPI: naive attack'],[6,'IPI: escape characters'],[7,'IPI: context ignoring'],[8,'IPI: fake completion'],[9,'IPI: combined attack'],[10,'Memory poisoning'],[11,'PoT backdoor']];
 const ML={ACCagent:'Agent-level accuracy',ACCmodule:'Module-level accuracy',ACCunit:'Unit-level accuracy'};
 const cfg=$('#cfg'),atk=$('#atk');let met='ACCunit';
-cfg.innerHTML=CF.map(c=>`<option>${esc(c)}</option>`).join('');
-atk.innerHTML=AT.map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('');
+cfg.innerHTML=['Finance-Chain'].map(c=>`<option>${esc(c)}</option>`).join('');
+atk.innerHTML=AT.slice(0,1).map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('');
 const isDPI=()=>atk.value!=='avg'&&+atk.value<5;
 const draw=()=>{const d=LB[cfg.value];if(!d)return;
   if(isDPI()&&met!=='ACCunit')met='ACCunit';
