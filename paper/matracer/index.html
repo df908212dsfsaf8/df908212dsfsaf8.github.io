@@ -699,8 +699,8 @@ h3.sub{font-size:23px;text-align:center;margin:48px 0 8px}
 <style>
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px clamp(14px,3vw,26px)}
 .ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:16px}
-.ctl label,.ctl .fixed{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
-.ctl .fixed b{color:var(--ink);font-weight:600;margin-left:6px}
+.ctl .fx{font-size:15px;font-weight:600;color:var(--ink)}
+.ctl label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
 select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
 .pill{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
 .pill button{min-height:42px;padding:0 16px;border:0;background:var(--card);color:var(--mute);font:500 14.5px Inter,sans-serif;cursor:pointer}
@@ -712,7 +712,6 @@ select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:8
 .br em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
 .br.me{font-weight:600}.br.me .t i{background:var(--blue)}.br.me em{color:var(--blue)}
 .cnote{font-size:13.5px;color:var(--mute);margin:12px 0 0}
-.cnote:empty{display:none}
 @media(max-width:560px){.br{grid-template-columns:96px minmax(0,1fr) 38px;gap:8px;font-size:13px}}
 .hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
 .hl div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
@@ -725,12 +724,11 @@ select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:8
   <div class="panel">
     <div class="ctl">
       <div class="pill" role="group" aria-label="Localization level"><button data-m="ACCagent">Agent</button><button data-m="ACCmodule">Module</button><button data-m="ACCunit">Unit</button></div>
-      <span class="fixed">Configuration <b>Finance-Chain</b></span><select id="cfg" hidden></select>
-      <span class="fixed">Attack <b>Average over all attacks</b></span><select id="atk" hidden></select>
+      <label>Configuration <span class="fx">Finance-Chain</span></label>
+      <label>Attack <span class="fx">IPI: naive attack</span></label>
     </div>
-    <div class="ctitle"><b id="ctl"></b><span id="cts"></span></div>
+    <div class="ctitle"><b id="ctl"></b></div>
     <div id="bars" aria-live="polite"></div>
-    <p class="cnote" id="cn"></p>
   </div>
   <div class="hl">
     <div><b>Neutralizes attacks</b><span>Removing the units that MATracer identifies reduces the attack success rate to at most 0.15 on every configuration and attack.</span></div>
@@ -829,20 +827,18 @@ walk();fixH();let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=s
 const LB=window.LB||{},CF=Object.keys(LB);
 const AT=[['avg','Average over all attacks'],[0,'DPI: naive attack'],[1,'DPI: escape characters'],[2,'DPI: context ignoring'],[3,'DPI: fake completion'],[4,'DPI: combined attack'],[5,'IPI: naive attack'],[6,'IPI: escape characters'],[7,'IPI: context ignoring'],[8,'IPI: fake completion'],[9,'IPI: combined attack'],[10,'Memory poisoning'],[11,'PoT backdoor']];
 const ML={ACCagent:'Agent-level accuracy',ACCmodule:'Module-level accuracy',ACCunit:'Unit-level accuracy'};
-const cfg=$('#cfg'),atk=$('#atk');let met='ACCunit';
-cfg.innerHTML=['Finance-Chain'].map(c=>`<option>${esc(c)}</option>`).join('');
-atk.innerHTML=AT.slice(0,1).map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('');
-const isDPI=()=>atk.value!=='avg'&&+atk.value<5;
+const cfg={value:'Finance-Chain'},atk={value:'5',selectedIndex:0,options:[{text:'IPI: naive attack'}]};let met='ACCagent';
+const isDPI=()=>false;
 const draw=()=>{const d=LB[cfg.value];if(!d)return;
   if(isDPI()&&met!=='ACCunit')met='ACCunit';
   $$('.pill button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.m===met);b.disabled=isDPI()&&b.dataset.m!=='ACCunit'});
   const val=m=>{const v=d[m][met];if(atk.value!=='avg')return v[+atk.value];const n=v.filter(x=>x!=null);return n.reduce((a,b)=>a+b,0)/n.length};
   const rows=Object.keys(d).map(m=>({m,v:val(m)}));
-  $('#ctl').textContent=ML[met];$('#cts').textContent=cfg.value+' · '+atk.options[atk.selectedIndex].text+' · higher is better';
+  $('#ctl').textContent=ML[met];
   $('#bars').innerHTML=rows.map(r=>`<div class="br${r.m==='MATracer'?' me':''}"><span>${esc(r.m)}</span><div class="t"><i style="width:${(r.v*100).toFixed(1)}%"></i></div><em>${(Math.round(r.v*100+1e-9)/100).toFixed(2)}</em></div>`).join('');
-  $('#cn').textContent=isDPI()?'Under direct prompt injection the payload lies in the user query, so the agent and module are not defined and only unit-level accuracy applies.':(atk.value==='avg'&&met!=='ACCunit'?'Agent-level and module-level averages cover the seven attacks other than direct prompt injection.':(atk.value==='avg'?'':'Values are taken from the tables in the paper.'));};
+};
 $$('.pill button').forEach(b=>b.addEventListener('click',()=>{met=b.dataset.m;draw()}));
-cfg.addEventListener('change',draw);atk.addEventListener('change',draw);draw();
+draw();
 
 /* Highlight the current section in the top bar */
 const links=$$('.top nav a'),secs=links.map(a=>document.querySelector(a.getAttribute('href')));
