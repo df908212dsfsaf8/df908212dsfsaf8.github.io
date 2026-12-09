@@ -712,6 +712,7 @@ select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:8
 .br em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
 .br.me{font-weight:600}.br.me .t i{background:var(--blue)}.br.me em{color:var(--blue)}
 .cnote{font-size:13.5px;color:var(--mute);margin:12px 0 0}
+.cnote:empty{display:none}
 @media(max-width:560px){.br{grid-template-columns:96px minmax(0,1fr) 38px;gap:8px;font-size:13px}}
 .hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
 .hl div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
@@ -839,7 +840,7 @@ const draw=()=>{const d=LB[cfg.value];if(!d)return;
   const rows=Object.keys(d).map(m=>({m,v:val(m)}));
   $('#ctl').textContent=ML[met];$('#cts').textContent=cfg.value+' · '+atk.options[atk.selectedIndex].text+' · higher is better';
   $('#bars').innerHTML=rows.map(r=>`<div class="br${r.m==='MATracer'?' me':''}"><span>${esc(r.m)}</span><div class="t"><i style="width:${(r.v*100).toFixed(1)}%"></i></div><em>${(Math.round(r.v*100+1e-9)/100).toFixed(2)}</em></div>`).join('');
-  $('#cn').textContent=isDPI()?'Under direct prompt injection the payload lies in the user query, so the agent and module are not defined and only unit-level accuracy applies.':(atk.value==='avg'&&met!=='ACCunit'?'Agent-level and module-level averages cover the seven attacks other than direct prompt injection.':(atk.value==='avg'?'Averages are computed from the values in the paper\'s tables.':'Values are taken from the tables in the paper.'));};
+  $('#cn').textContent=isDPI()?'Under direct prompt injection the payload lies in the user query, so the agent and module are not defined and only unit-level accuracy applies.':(atk.value==='avg'&&met!=='ACCunit'?'Agent-level and module-level averages cover the seven attacks other than direct prompt injection.':(atk.value==='avg'?'':'Values are taken from the tables in the paper.'));};
 $$('.pill button').forEach(b=>b.addEventListener('click',()=>{met=b.dataset.m;draw()}));
 cfg.addEventListener('change',draw);atk.addEventListener('change',draw);draw();
 
