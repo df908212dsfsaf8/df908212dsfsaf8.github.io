@@ -346,6 +346,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--card-red);outline-o
   .page{padding:20px 24px 56px}
   .students{min-width:680px}
 }
+
+@media (max-width:400px){
+  .top-nav{padding:0 12px;overflow-x:auto}
+  .nav-links{gap:12px;flex:none}
+  .nav-links a{font-size:.82rem;white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -355,6 +361,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--card-red);outline-o
       <a href="/">Home</a>
       <a href="/publications/">Publications</a>
       <a class="active" href="/students/">Students</a>
+      <a href="/press/">Press &amp; Media</a>
     </div>
   </nav>
 </header>
